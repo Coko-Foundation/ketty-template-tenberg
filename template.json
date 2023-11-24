@@ -1,0 +1,26 @@
+{
+  "name": "Tenberg",
+  "version": "0.0.1",
+  "author": "Agathe Baëz",
+  "license": "MIT",
+  "platform": "ketida",
+  "target": {
+    "epub": {
+      "file": "tenberg-epub.css"
+    },
+    "pagedjs": [
+      {
+        "trimSize": "8.5x11",
+        "file": "tenberg-us-letter.css"
+      },
+      {
+        "trimSize": "6x9",
+        "file": "tenberg-us-trade.css"
+      },
+      {
+        "trimSize": "5.5x8.5",
+        "file": "tenberg-digest.css"
+      }
+    ]
+  }
+}

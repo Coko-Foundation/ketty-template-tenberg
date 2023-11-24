@@ -1,0 +1,403 @@
+:root {
+  --font-title: "EB Garamond";
+  --font-body: "EB Garamond";
+  --color-black: #303030;
+  --color-grey: #666;
+  --color-lightgrey: #aaa;
+  --color-verylightgrey: #ccc;
+  --font-size-h1: 36pt;
+  --font-size-h2: 26pt;
+  --font-size-h3: 20pt;
+  --font-size-h4: 18pt;
+  --font-size-h5: 14pt;
+  --font-size-small: 10pt;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond12-Regular.otf");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond12-Italic.otf");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond08-Regular.otf");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond08-Italic.otf");
+  font-weight: bold;
+  font-style: italic;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  break-after: avoid;
+  margin-top: 1.8em;
+  margin-bottom: .6em;
+}
+
+header + h2, h1 + h2, h2 + h3, h3 + h4 {
+  margin-top: .6em;
+}
+
+@page {
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+    font-variant-numeric: lining-nums;
+  }
+}
+
+@page :blank {
+  @top-left-corner {
+    content: none;
+  }
+
+  @top-left {
+    content: none;
+  }
+
+  @top-center {
+    content: none;
+  }
+
+  @top-right {
+    content: none;
+  }
+
+  @top-right-corner {
+    content: none;
+  }
+
+  @right-top {
+    content: none;
+  }
+
+  @right-middle {
+    content: none;
+  }
+
+  @right-bottom {
+    content: none;
+  }
+
+  @bottom-right-corner {
+    content: none;
+  }
+
+  @bottom-right {
+    content: none;
+  }
+
+  @bottom-center {
+    content: none;
+  }
+
+  @bottom-left {
+    content: none;
+  }
+
+  @bottom-left-corner {
+    content: none;
+  }
+
+  @left-bottom {
+    content: none;
+  }
+
+  @left-middle {
+    content: none;
+  }
+
+  @left-top {
+    content: none;
+  }
+}
+
+@page chaptertitle:first {
+  @top-center {
+    content: element(chap-num, upper-roman);
+    font-size: var(--font-size-h1);
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-black);
+  font-size: 11.5pt;
+}
+
+p {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  margin-top: .1em;
+  margin-bottom: .6em;
+  line-height: 1.2;
+}
+
+p, li, h1, h2, h3, h4, h5 {
+  orphans: 2;
+  widows: 2;
+}
+
+a {
+  color: var(--color-grey);
+}
+
+a:hover {
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+blockquote {
+  font-size: var(--font-size-small);
+  border-left: 3px solid var(--color-grey);
+  width: 100%;
+  margin: 2em 0;
+  padding: 0 0 0 10mm;
+  position: relative;
+}
+
+section.chapter {
+  page: chaptertitle;
+  break-before: page;
+}
+
+header {
+  justify-items: center;
+  margin-bottom: .5em;
+  display: grid;
+}
+
+section:first-of-type {
+  counter-set: chapnum 1;
+}
+
+.chapter {
+  counter-increment: chapnum;
+}
+
+.chapter-number {
+  position: running(chap-num);
+  color: #fff;
+  font-size: .5em;
+}
+
+.chapter-number:after {
+  content: counter(chapnum);
+  font-size: var(--font-size-h1);
+  color: var(--color-black);
+  display: block;
+}
+
+.running-left {
+  position: running(left);
+}
+
+.running-right {
+  position: running(right);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-body);
+  page-break-after: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+  margin-top: 1.5em;
+  margin-bottom: .5em;
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+h1 strong, h2 strong, h3 strong, h4 strong {
+  font-weight: normal;
+}
+
+h2:first-child, h3:first-child, h4:first-child {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+}
+
+h5 {
+  font-size: var(--font-size-h5);
+}
+
+h1 {
+  font-family: var(--font-title);
+  margin-top: .2em;
+  font-style: italic;
+}
+
+figure {
+  width: 100%;
+  max-height: 100%;
+  margin: 2em 0;
+  padding: 0;
+}
+
+figure img {
+  object-fit: contain;
+  width: 100%;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+
+figcaption:first {
+  counter-set: fig 1;
+}
+
+figcaption {
+  color: var(--color-grey);
+  counter-increment: fig 1;
+  font-size: var(--font-size-small);
+  text-align: center;
+  font-variant: small-caps;
+  margin-top: 1ch;
+}
+
+figcaption:before {
+  content: "fig." counter(fig) " : ";
+}
+
+ul {
+  padding-left: 10mm;
+  list-style-type: disc;
+}
+
+ul > li::marker {
+  color: var(--color-black);
+}
+
+ul ul > li::marker {
+  color: var(--color-grey);
+}
+
+ul ul ul > li::marker {
+  color: var(--color-lightgrey);
+}
+
+ol {
+  padding-left: 10mm;
+  list-style: upper-roman;
+}
+
+ol ol {
+  list-style: upper-latin;
+}
+
+.copyrights-page {
+  break-after: page;
+  break-before: page;
+  font-size: var(--font-size-small);
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-align: justify;
+  align-content: center;
+  height: 100%;
+  margin: 1ch 10%;
+  display: grid;
+}
+
+.copyrights-page .isbn {
+  text-align: center;
+}
+
+.copyrights-page .book-title {
+  font-family: var(--font-title);
+  font-style: italic;
+}
+
+.copyrights-page p {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+.toc nav {
+  padding: var(--font-size-h2) 20mm;
+  align-content: start;
+  width: 100%;
+  margin: 0;
+  line-height: 1.2;
+  display: grid;
+}
+
+.toc nav[data-split-from] {
+  height: 100%;
+}
+
+nav li::marker {
+  content: attr(data-item-num) ". ";
+}
+
+nav li[data-split-to] {
+  display: none;
+}
+
+.toc header {
+  text-align: center;
+}
+
+.toc header h1 {
+  font-family: var(--font-body);
+  font-size: var(--font-size-h2);
+  font-variant: small-caps;
+  margin: 0;
+  font-style: normal;
+}
+
+.toc ol {
+  padding-left: 0;
+}
+
+.toc-body a {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-decoration: none;
+}
+
+.toc-body a:after {
+  content: "" target-counter(attr(href), page);
+  float: right;
+  color: var(--color-grey);
+  margin-right: -2ch;
+  font-style: normal;
+  display: inline-block;
+}
+
+@page {
+  margin-top: 20mm;
+  margin-bottom: 25mm;
+  margin-left: 20mm;
+  margin-right: 20mm;
+  size: 140mm 216mm;
+}
