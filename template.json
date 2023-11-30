@@ -4,6 +4,7 @@
   "author": "Agathe Baëz",
   "license": "MIT",
   "platform": "ketida",
+  "thumbnailFile": "tenberg.png",
   "target": {
     "epub": {
       "file": "tenberg-epub.css"
