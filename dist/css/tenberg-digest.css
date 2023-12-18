@@ -176,6 +176,10 @@ section.chapter {
   break-before: page;
 }
 
+section.chapter:not(.no-blank-page) {
+  break-before: right;
+}
+
 header {
   justify-items: center;
   margin-bottom: .5em;
@@ -257,6 +261,7 @@ h1 {
 }
 
 figure {
+  break-inside: avoid;
   width: 100%;
   max-height: 90%;
   margin: 2em 0;
@@ -341,17 +346,22 @@ ol ol {
   hyphens: none;
 }
 
-.toc nav {
-  padding: var(--font-size-h2) 20mm;
-  align-content: start;
-  width: 100%;
-  margin: 0;
-  line-height: 1.2;
-  display: grid;
+.toc {
+  page: toc-page;
 }
 
-.toc nav[data-split-from] {
-  height: 100%;
+@page toc {
+  color: #030303;
+}
+
+.toc nav {
+  width: 100%;
+  margin: 0;
+  padding: 0 20mm;
+}
+
+nav li {
+  margin-bottom: .2em;
 }
 
 nav li::marker {
@@ -370,7 +380,7 @@ nav li[data-split-to] {
   font-family: var(--font-body);
   font-size: var(--font-size-h2);
   font-variant: small-caps;
-  margin: 0;
+  margin: 0 0 1cm;
   font-style: normal;
 }
 
@@ -401,4 +411,8 @@ nav li[data-split-to] {
   margin-left: 20mm;
   margin-right: 20mm;
   size: 140mm 216mm;
+}
+
+figure img {
+  max-height: 150mm;
 }
