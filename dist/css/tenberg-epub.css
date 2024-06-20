@@ -365,12 +365,28 @@ h1, h2, h3, h4, h5 {
   font-weight: normal;
 }
 
-.chapter header, .title-page header {
+.part header, .chapter header, .title-page header {
   text-align: center;
   margin: 8em 0 0;
 }
 
-.chapter-number, .chapter header h1, .title-page header h1 {
+.part-number, .chapter-number {
+  text-align: center;
+  font-size: 2.8em;
+  font-weight: 400;
+}
+
+.part {
+  break-before: page;
+  break-after: page;
+}
+
+.part h1 {
+  font-variant: small-caps;
+  font-style: normal;
+}
+
+.part header h1, .chapter header h1, .title-page header h1 {
   text-align: center;
   font-size: 2.8em;
   font-weight: 400;
