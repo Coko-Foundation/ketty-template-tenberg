@@ -396,6 +396,22 @@ nav li[data-split-to] {
   text-decoration: none;
 }
 
+.toc-part {
+  margin-top: 3ch;
+  margin-bottom: 1ch;
+}
+
+.toc-part a:not(.toc-chapter a) {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+.toc-part + .toc-chapter {
+  margin-top: 3ch;
+}
+.toc ol ol {
+  margin-left: 2ch;
+}
 .toc-body a:after {
   content: "" target-counter(attr(href), page);
   float: right;
@@ -403,6 +419,30 @@ nav li[data-split-to] {
   margin-right: -2ch;
   font-style: normal;
   display: inline-block;
+}
+
+section.part {
+  page: part;
+}
+
+.part h1 {
+  font-variant: small-caps;
+  font-style: normal;
+}
+
+.part .part-number {
+  string-set: part-num content(text);
+  color: #fff;
+}
+
+@page part:first {
+  border-bottom: 1px solid #000;
+
+  @top-center {
+    content: string(part-num);
+    font-size: var(--font-size-h1);
+    color: #000;
+  }
 }
 
 @page {
