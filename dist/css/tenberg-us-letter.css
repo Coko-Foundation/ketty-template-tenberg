@@ -346,14 +346,6 @@ ol ol {
   hyphens: none;
 }
 
-.toc {
-  page: toc-page;
-}
-
-@page toc {
-  color: #030303;
-}
-
 .toc nav {
   width: 100%;
   margin: 0;
@@ -423,6 +415,7 @@ nav li[data-split-to] {
 
 section.part {
   page: part;
+  break-before: right;
 }
 
 .part h1 {
@@ -443,6 +436,30 @@ section.part {
     font-size: var(--font-size-h1);
     color: #000;
   }
+  @bottom-center {
+    content: none;
+  }
+}
+.title-page {
+  page: page-titre;
+}
+@page page-titre {
+  @top-center { content: none;}
+  @bottom-center {content: none;}
+}
+.copyrights-page {
+  page: copyrights;
+}
+@page copyrights {
+  @top-center { content: none;}
+  @bottom-center {content: none;}
+}
+.toc{
+  page: toc;
+}
+@page toc {
+  @top-center { content: none;}
+  @bottom-center {content: none;}
 }
 
 @page {
