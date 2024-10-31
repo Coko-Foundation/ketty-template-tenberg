@@ -1,0 +1,357 @@
+:root {
+  --font-title: "EB Garamond";
+  --font-body: "EB Garamond";
+  --color-black: #303030;
+  --color-grey: #666;
+  --color-lightgrey: #aaa;
+  --color-verylightgrey: #ccc;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond12-Regular.otf");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond12-Italic.otf");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond08-Regular.otf");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: EB Garamond;
+  src: url("../fonts/EBGaramond08-Italic.otf");
+  font-weight: bold;
+  font-style: italic;
+}
+
+body {
+  font-size: 1.1em;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 1.8em;
+  margin-bottom: 0.6em;
+}
+
+header + h2,
+h1 + h2,
+h2 + h3,
+h3 + h4 {
+  margin-top: 0.6em;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-black);
+
+  --space: 0.7em;
+}
+
+p {
+  font-size: 1.12em;
+}
+
+a {
+  color: var(--color-grey);
+}
+
+a:hover {
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+blockquote {
+  border-left: 3px solid var(--color-grey);
+  width: 100%;
+  margin: 2em 0;
+  padding: 0 0 0 10mm;
+  position: relative;
+}
+
+section.chapter {
+  page: chaptertitle;
+  break-before: page;
+}
+
+section.chapter:not(.no-blank-page) {
+  break-before: right;
+}
+
+header {
+  justify-items: center;
+  margin-bottom: 0.5em;
+  display: grid;
+}
+
+section:first-of-type {
+  counter-set: chapnum 1;
+}
+
+.chapter {
+  counter-increment: chapnum;
+}
+
+.chapter-number {
+  position: running(chap-num);
+  color: #fff;
+}
+
+.chapter-number:after {
+  content: counter(chapnum);
+
+  color: var(--color-black);
+  display: block;
+}
+
+.running-left {
+  position: running(left);
+}
+
+.running-right {
+  position: running(right);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-body);
+  page-break-after: avoid;
+  page-break-inside: avoid;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: normal;
+}
+
+h1 strong,
+h2 strong,
+h3 strong,
+h4 strong {
+  font-weight: normal;
+}
+
+h2:first-child,
+h3:first-child,
+h4:first-child {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2.3em;
+}
+
+h2 {
+  font-size: 2em;
+}
+
+h3 {
+  font-size: 1.4em;
+}
+
+h4 {
+  font-size: 1.2em;
+}
+
+h5 {
+}
+
+h1 {
+  font-family: var(--font-title);
+  margin-top: 0.2em;
+  font-style: italic;
+}
+
+figure {
+  break-inside: avoid;
+  width: 100%;
+  max-height: 90%;
+  margin: 4em 0;
+  padding: 0;
+}
+
+figure img {
+  object-fit: contain;
+  width: 100%;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+
+figcaption:first {
+  counter-set: fig 1;
+}
+
+figcaption {
+  color: var(--color-grey);
+  counter-increment: fig 1;
+
+  text-align: center;
+  font-variant: small-caps;
+  margin-top: 1ch;
+}
+
+figcaption:before {
+  content: "fig." counter(fig) " : ";
+}
+
+ul {
+  padding-left: 10mm;
+  list-style-type: disc;
+}
+
+ul > li::marker {
+  color: var(--color-black);
+}
+
+ul ul > li::marker {
+  color: var(--color-grey);
+}
+
+ul ul ul > li::marker {
+  color: var(--color-lightgrey);
+}
+
+ol {
+  padding-left: 10mm;
+  list-style: upper-roman;
+}
+
+ol ol {
+  list-style: upper-latin;
+}
+
+.copyrights-page {
+  break-after: page;
+  break-before: page;
+
+  -webkit-hyphens: none;
+  hyphens: none;
+  align-content: center;
+  height: 100%;
+  margin: 1ch 10%;
+  display: grid;
+}
+
+.copyrights-page .isbn {
+  text-align: center;
+}
+
+.copyrights-page .book-title {
+  font-family: var(--font-title);
+  font-style: italic;
+}
+
+.book-authors {
+  text-align: center;
+}
+
+.copyrights-page p {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+.toc nav {
+  width: 100%;
+  margin: 0;
+  /* padding: 0 20mm; */
+}
+
+.toc nav > ul {
+  padding-inline: clamp(50px, 41.3043px + 2.7174vw, 75px);
+}
+
+nav li {
+  margin-bottom: 0.2em;
+}
+
+nav li::marker {
+  content: attr(data-item-num) ". ";
+}
+
+footer nav ul li::marker {
+  content: none;
+}
+
+nav li[data-split-to] {
+  display: none;
+}
+
+.toc header {
+  text-align: center;
+}
+
+.toc header h1 {
+  font-family: var(--font-body);
+
+  font-variant: small-caps;
+  margin: 0 0 1cm;
+  font-style: normal;
+}
+
+.toc ol {
+  padding-left: 0;
+}
+
+.toc a {
+  color: var(--color-black);
+  font-family: var(--font-title);
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-decoration: none;
+}
+
+.toc ul:has(ul) {
+  margin-top: 3ch;
+  margin-bottom: 1ch;
+}
+
+.toc li:has(li) > a {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+.toc ul:has(ul) li + .toc ul:not(:has(ul)) li {
+  margin-top: 3ch;
+}
+
+.part h1 {
+  font-variant: small-caps;
+  font-style: normal;
+}
+
+figure img {
+  max-height: 80vh;
+  max-width: 80%;
+  margin: auto;
+  object-fit: contain;
+}
+
+code {
+  font-size: 0.9em;
+  background: transparent;
+}
+
+p:has(code) {
+  margin-top: 0em;
+  margin-bottom: 0em;
+}
+
+.center {
+  max-width: 100ch;
+  margin: 8em auto;
+}
