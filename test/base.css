@@ -1,0 +1,341 @@
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+body {
+  --background-color: white;
+  margin: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+#skip-link {
+  background: none;
+  background-color: #fff;
+  color: #333;
+  outline-offset: 0;
+  transition: top 200ms;
+  z-index: 3;
+  width: auto;
+  height: 1.5em;
+  padding: 0.1rem 0.5rem;
+  text-decoration: none;
+  position: absolute;
+  top: -100px;
+}
+#skip-link:focus-visible {
+  top: 0;
+}
+
+/* box primitive styles */
+.box {
+  /* ↓ Padding set to the first point on the modular scale */
+  padding: var(--s1, 1rem);
+}
+
+/* center primitive styles */
+.center {
+  --max-width: 70ch;
+  /* ↓ Remove padding from the width calculation */
+  box-sizing: content-box;
+  /* ↓ The maximum width is the maximum measure */
+  max-width: var(--max-width, 70ch);
+  /* ↓ Only affect horizontal margins */
+  margin-left: auto;
+  margin-right: auto;
+  /* ↓ Apply the minimum horizontal space */
+  padding-left: var(--s1, 1rem);
+  padding-right: var(--s1, 1rem);
+}
+
+/* sidebar primitive styles */
+.with-sidebar {
+  --sidebar-width: 300px;
+  --min-content-width: 500px;
+  display: flex;
+  flex-wrap: wrap;
+  /* ↓ The default value is the first point on the modular scale */
+  gap: var(--gutter, var(--s1));
+}
+.with-sidebar > :first-child {
+  /* ↓ The width when the sidebar _is_ a sidebar */
+  flex-basis: var(--sidebar-width);
+  flex-grow: 1;
+}
+.with-sidebar > :last-child {
+  /* ↓ Grow from nothing */
+  flex-basis: 0;
+  flex-grow: 999;
+  /* ↓ Wrap when the content is less then the specified min width  */
+  min-width: var(--min-content-width);
+}
+.with-sidebar[data-side="right"] > :last-child {
+  /* ↓ The width when the sidebar _is_ a sidebar */
+  flex-basis: var(--sidebar-width);
+  flex-grow: 1;
+}
+.with-sidebar[data-side="right"] > :first-child {
+  /* ↓ Grow from nothing */
+  flex-basis: 0;
+  flex-grow: 999;
+  /* ↓ Wrap when the elements are of equal width */
+  min-width: var(--min-content-width);
+}
+
+/* cluster primitive styles */
+.cluster {
+  --justify: center;
+  --align: center;
+  /* ↓ Set the Flexbox context */
+  display: flex;
+  /* ↓ Enable wrapping */
+  flex-wrap: wrap;
+  /* ↓ Set the space/gap */
+  gap: var(--cluster-gap, 1rem);
+  /* ↓ Choose your justification (center is default) */
+  justify-content: var(--justify);
+  /* ↓ Choose your alignment (center is default) */
+  align-items: var(--align);
+}
+
+ul.non-nested,
+ol.non-nested {
+  padding-inline-start: 0;
+}
+
+.book-content {
+  height: 100vh;
+}
+
+#main-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+}
+
+#main-content:focus-visible {
+  outline: none;
+}
+
+#nav-section {
+  background: var(--background-color);
+  top: 0;
+  padding: 1rem clamp(1rem, -0.3913rem + 6.9565vw, 5rem);
+  position: sticky;
+  inset-inline: 0;
+}
+
+#nav-section ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-inline-start: 0;
+}
+
+#nav-section ul li {
+  padding: 0;
+}
+
+#nav-section ul .next {
+  margin-inline-start: auto;
+}
+
+#copyright {
+  margin-top: auto;
+}
+
+img {
+  height: auto;
+}
+
+.title-page {
+  --align: start;
+  --justify: space-around;
+  --max-width: 900px;
+}
+
+.title-page .title-section {
+  flex: 1 1 50%;
+}
+.title-page .box {
+  padding-inline: 0;
+}
+
+.title-page .cover picture {
+  max-inline-size: 400px;
+}
+
+@media (max-width: 400px) {
+  .title-page .cover picture {
+    max-inline-size: 90vw;
+  }
+}
+
+#sidebar {
+  width: var(--sidebar-width);
+  transition:
+    flex-basis 100ms,
+    width 100ms,
+    height 100ms;
+  z-index: 1;
+  max-height: 100vh;
+  overflow: auto;
+}
+
+#sidebar button[aria-expanded] {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+#sidebar nav {
+  opacity: 1;
+  padding-block: 0.5rem;
+  position: relative;
+  transition:
+    right 300ms 100ms,
+    opacity 100ms,
+    visibility 200ms;
+  visibility: visible;
+  width: var(--sidebar-width);
+}
+#sidebar nav h2 {
+  margin-block-start: 0;
+}
+
+#sidebar.collapsed {
+  --sidebar-width: calc(30px + 2rem);
+  flex-shrink: 1;
+  flex-grow: 0;
+}
+
+#sidebar:not(.collapsed) {
+  overflow: auto;
+  height: 100%;
+}
+
+@media (max-width: 500px) {
+  .with-sidebar {
+    --min-content-width: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --sidebar-height-mobile: calc(30px + 2rem);
+  }
+
+  #main-content {
+    margin-block-start: var(--sidebar-height-mobile);
+    height: auto;
+  }
+
+  #sidebar {
+    background: var(--background-color);
+    position: fixed;
+    width: 100%;
+    top: 0;
+  }
+
+  #sidebar.collapsed {
+    --sidebar-width: 30ch;
+    height: var(--sidebar-height-mobile);
+    overflow: hidden;
+  }
+
+  #sidebar nav {
+    width: unset;
+  }
+
+  #nav-section {
+    padding: 0.75rem 1.25rem;
+    position: fixed;
+    top: var(--sidebar-height-mobile);
+  }
+
+  body:has(#sidebar:not(.collapsed)) {
+    overflow: hidden;
+  }
+}
+
+#sidebar.collapsed nav {
+  right: 300%;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+}

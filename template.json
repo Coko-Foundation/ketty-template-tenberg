@@ -22,6 +22,9 @@
         "trimSize": "5.5x8.5",
         "file": "tenberg-digest.css"
       }
-    ]
+    ],
+    "web": {
+      "file": "tenberg-web.css"
+    }
   }
 }

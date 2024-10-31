@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Web Layout Test - Dione Mentis</title>
+
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../../dist/css/tenberg-web.css" />
+
+    <!--  -->
+
+    <script>
+      window.onload = function () {
+        try {
+          if (window.top === window.self) {
+            throw new Error();
+          }
+        } catch (e) {
+          // document.body.innerHTML = "";
+          // alert(
+          //   "This book preview can be viewed only inside Ketty's previewer page. Ask the owner to publish the book in order for it to be publicly accessible."
+          // );
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" id="skip-link">Skip navigation</a>
+    <div class="book-content with-sidebar">
+      <aside id="sidebar" class="toc collapsed">
+        <div class="box">
+          <button
+            aria-controls="sidebar"
+            aria-expanded="false"
+            aria-label="Toggle table of content"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              width="30px"
+              height="30px"
+              style="width: 30px; height: 30px"
+            >
+              <path
+                d="M20 7L4 7"
+                stroke="#1C274C"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+              <path
+                d="M20 12L4 12"
+                stroke="#1C274C"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+              <path
+                d="M20 17L4 17"
+                stroke="#1C274C"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <nav class="box">
+          <h2 id="toc">Table of contents</h2>
+          <ul role="list" aria-labelledby="toc" class="non-nested">
+            <li><a href="/test/">Title page</a></li>
+            <li><a href="/test/copyright/">Copyright page</a></li>
+
+            <li>
+              <a href="/test/chapter/a7f2fcdb-235d-48e2-b34d-5ccdf2c6a61d/"
+                >[part title] Frontier Technologies: Reshaping the Digital
+                Landscape</a
+              >
+              <ul role="list">
+                <li>
+                  <a href="/test/chapter/fb5d7a33-972f-44b2-a5d6-193113c65500/"
+                    >[chapter title] The Transformative Power of Blockchain
+                    Technology</a
+                  >
+                </li>
+
+                <li>
+                  <a href="/test/chapter/f68076ef-5ba7-4e34-90a1-0d51eb77afb6/"
+                    >The Impact of Artificial Intelligence on Modern
+                    Healthcare</a
+                  >
+                </li>
+
+                <li>
+                  <a href="/test/chapter/9087793c-cb5a-47a9-a05e-aed51d23c1bf/"
+                    >The Promise and Challenges of Quantum Computing</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <main id="main-content" tabindex="-1" role="main">
+        <section id="nav-section">
+          <nav aria-label="Previous or next page navigation">
+            <ul role="list">
+              <li class="prev">
+                <a href="/test/">Previous</a>
+              </li>
+              <li class="next">
+                <a href="/test/chapter/a7f2fcdb-235d-48e2-b34d-5ccdf2c6a61d"
+                  >Next</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </section>
+
+        <section id="content" class="box">
+          <div class="center">
+            <section
+              id="comp-number-5c265007-f666-424b-9b85-1e726a634237"
+              class="component-front copyrights-page"
+            >
+              <section class="copyright-before">
+                Sunrise Publishing 456 Meadow Road London, SW1A 1AA United
+                Kingdom
+              </section>
+              <section class="book-copyrights">
+                <div class="isbns">
+                  <p class="isbn-item">
+                    <span class="isbn-label">EPUB</span
+                    ><span class="isbn-number"> 978-0-333-12345-2 </span>
+                  </p>
+                  <p class="isbn-item">
+                    <span class="isbn-label">Print</span
+                    ><span class="isbn-number"> 978-0-333-12345-1 </span>
+                  </p>
+                </div>
+                <p class="main-content">
+                  <span class="book-title">A Web Layout Test</span
+                  ><span class="copyrights-symbol"> &#xA9; </span
+                  ><span class="copyrights-year">2024 </span
+                  ><span class="copyrights-holder">by Sunrise Publishing</span>
+                  is licensed under Attribution-NonCommercial-ShareAlike 4.0
+                  International. To view a copy of this license, visit
+                  <a
+                    href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://creativecommons.org/licenses/by-nc-sa/4.0/</a
+                  >
+                </p>
+              </section>
+              <section class="copyright-after">
+                Published in the United Kingdom First Edition: 2024
+              </section>
+            </section>
+          </div>
+        </section>
+        <!--  -->
+      </main>
+    </div>
+    <script src="/test/scripts/toc.js"></script>
+  </body>
+</html>
