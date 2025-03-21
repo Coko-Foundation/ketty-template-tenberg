@@ -355,3 +355,16 @@ p:has(code) {
   max-width: 100ch;
   margin: 8em auto;
 }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table, td, tr{ 
+  border: 1px solid var(--color-lightgrey); 
+}
+
+td {
+  padding-inline: 5px;
+}

@@ -525,3 +525,16 @@ code, .code {
   border-radius: 0.1em;
   font-size: 9.6px; 
 }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table, td, tr{ 
+  border: 1px solid var(--color-lightgrey); 
+}
+
+td {
+  padding-inline: 5px;
+}
