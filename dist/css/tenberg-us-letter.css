@@ -413,6 +413,26 @@ nav li[data-split-to] {
   display: inline-block;
 }
 
+#toc-ol ol {
+  margin-top: 6px;
+  margin-bottom: 15px;
+}
+#toc-ol {
+  counter-reset: chapterCounter;
+}
+
+#toc-ol .toc-unnumbered::marker,
+#toc-ol .toc-part::marker {
+  content: '';
+}
+
+#toc-ol .toc-chapter {
+  counter-increment: chapterCounter;
+}
+#toc-ol .toc-chapter::marker {
+  content: counter(chapterCounter) ". ";
+}
+
 section.part {
   page: part;
   break-before: right;
