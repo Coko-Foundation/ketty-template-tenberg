@@ -517,3 +517,9 @@ table, td, tr{
 td {
   padding-inline: 5px;
 }
+
+.note-callout {
+  vertical-align: super; 
+  font-size: 0.8em; 
+  margin-left: 0.3ch;
+}
